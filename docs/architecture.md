@@ -31,10 +31,10 @@
 ## Reader 与软件、研究栏目
 
 - [annouimo-web/reader](https://github.com/annouimo-web/reader) 维护通用 Core（仓库数据获取、浏览器缓存、版本与内容处理、静态快照相关逻辑）；website 维护全部 Reader 前端、共享阅读组件、公开栏目及实际部署，直接复用现有设计与组件，不另建公共 UI 仓库或维护平行前端。
-- 通用 Reader 采用静态托管 Web 应用，运行时通过 GitHub API 获取数据，以浏览器持久化缓存改善阅读体验；初期不建设专用 Git 服务或桌面应用。已确认匿名访问与只读 PAT、按所有者导入仓库、完整目录树与按需正文、基于 SHA 缓存和固定提交阅读；具体设计见 [Reader 当前设计](https://github.com/annouimo-web/reader/blob/dev/core/docs/design.md)。不能将共享凭证编入静态资源。
+- 通用 Reader 采用静态托管 Web 应用，运行时通过 GitHub API 获取数据，以浏览器持久化缓存改善阅读体验；仅支持公开仓库，优先匿名访问，不建设私有仓库、凭证管理、服务端代理、专用 Git 服务或桌面应用。按所有者导入公开仓库、完整目录树与按需正文、基于 SHA 缓存和固定提交阅读；PAT 仅在实际匿名限额不足时重新评估为优化选项。具体设计见 [Reader 当前设计](https://github.com/annouimo-web/reader/blob/dev/core/docs/design.md)。不能将共享凭证编入静态资源。
 - 软件与研究栏目在构建期获取选定仓库经确认可公开的版本与内容，记录实际提交，随网站静态发布；仓库日常提交不直接触发发布。公开展示与通用 Reader 按需复用阅读能力，不要求相同界面；不得仅靠界面隐藏未获准发布的内容。
 - 保留 Reader 独立静态构建产物的目标，沿用 website 多应用构建机制，构建时复用真实共享组件，产物可独立托管；按需在 Reader Release 发布。两个仓库构建版本应可追溯，不为独立发布显著增加复杂度。
-- Reader 固定公开快照前端原型已获阶段性认可，后续优先建设 Core、接入真实 GitHub 数据并在使用中迭代前端；具体接口、凭证及私有缓存、公开内容范围、跨仓库依赖与发布细节待定。研究过程见 [Reader 研究记录](https://github.com/annouimo-web/reader/tree/dev/core/docs/agents)。
+- Reader 固定公开快照前端原型已获阶段性认可，后续优先建设 Core、接入真实 GitHub 数据并在使用中迭代前端；具体接口、公开栏目内容范围、跨仓库依赖与发布细节待定。研究过程见 [Reader 研究记录](https://github.com/annouimo-web/reader/tree/dev/core/docs/agents)。
 
 ## 陈列室
 
