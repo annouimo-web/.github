@@ -34,7 +34,7 @@
 - 通用 Reader 采用静态托管 Web 应用，运行时通过 GitHub API 获取数据，以浏览器持久化缓存改善阅读体验；仅支持公开仓库，优先匿名访问，不建设私有仓库、凭证管理、服务端代理、专用 Git 服务或桌面应用。按所有者导入公开仓库、完整目录树与按需正文、基于 SHA 缓存和固定提交阅读；PAT 仅在实际匿名限额不足时重新评估为优化选项。具体设计见 [Reader 当前设计](https://github.com/annouimo-web/reader/blob/main/docs/design.md)。不能将共享凭证编入静态资源。
 - 软件栏目直接展示 [Annouimo Web](https://github.com/annouimo-web) 与 [Routilet](https://github.com/Routilet) 两个组织，不按组织分组罗列仓库，也不要求自动展示仓库。研究栏目目前展示电推进研究仓库。栏目采用复用首页列表的方案：名称与介绍为主入口，右侧按需放置软件、下载、Reader 与 GitHub 图标。初版已在 website/feature/section-links 预览并获阶段认可，尚未合入 dev；不预建构建期仓库内容导入系统。
 - Reader 是软件栏目中的通用软件，随公开站构建，路径为 `/software/reader/`，不设独立 Worker、域名或构建目标。Website 以固定 Git 提交引用 Core，两个仓库版本可追溯；设计模拟由 preview 加载，复用实际界面。
-- Reader 已在开发分支接入真实 Core、Git 历史和比较、注释阅读及通用仓库入口。无链接时恢复上次阅读，无记录则为空工作区；分享固定提交，关注不是阅读前提。本阶段先集成至 website/dev，不正式发布；后续开发另开功能分支。正式发布仍需验证及人工批准。研究过程见 [Reader 阶段总结](https://github.com/annouimo-web/website/blob/8156866ec78f3ccc545c83b394b9c77411f88f21/docs/agents/2026-12-10-reader-stage-summary.md)。
+- Reader 已在开发分支接入真实 Core、Git 历史和比较、注释阅读及通用仓库入口。无链接时恢复上次阅读，无记录则为空工作区；分享固定提交，关注不是阅读前提。本阶段先集成至 website/dev，不正式发布；后续开发另开功能分支。正式发布仍需验证及人工批准。研究过程见 [Reader 阶段总结](https://github.com/annouimo-web/website/blob/8156866ec78f3ccc545c83b394b9c77411f88f21/records/2026-12-10-reader-stage-summary.md)。
 
 ## 陈列室
 
@@ -43,7 +43,7 @@
 - `gallery-storage` 为独立的私有业务数据备份仓库（正式数据写入前须确认私有性）。Gallery Worker 导出完整、一致、带格式版本的低噪音 JSON 快照，固定排序及字段顺序，不保存可重新计算的派生数据和导出时间等无意义差异；恢复时由工程代码建立对应数据库结构并导入业务数据。
 - Gallery Worker 统一负责备份，直接向 `gallery-storage` 提交 JSON 快照。Cloudflare Cron Triggers 定期触发，Admin Worker 经 Access 保护的管理入口手动触发，批量维护执行前自动触发；三者复用同一备份能力。有变化才提交，无变化须确认现有快照一致。同步等待 GitHub 确认，失败或结果不确定时停止尚未执行的高风险修改；日常业务读写不依赖 GitHub，不逐次备份。GitHub 凭证仅授权私有备份仓库必要的内容读写，由 Worker Secret 保存，不向客户端或维护脚本暴露。不再使用 GitHub Actions 下载备份或为此配置 Access Service Token。
 - 日常编辑由人通过管理端完成；AI 主要负责集中式维护（资料研究、元数据补全、批量导入和整理），交付声明式 JSON 修改方案供人提交、预览实际差异与确认，不执行任意代码。陈列室提供受限的维护能力，统一执行业务校验、修改前自动备份、执行和结果反馈；AI 不直接操作生产 D1，不绕过业务规则或访问管理凭证。高风险修改须人工批准，确保执行时的数据仍与已确认的备份状态及审核方案一致，执行后验证并再次备份。暂不建设专用 AI API 或 MCP。具体契约见 [Gallery 修改方案](https://github.com/annouimo-web/gallery/blob/main/src/maintenance/model.ts)。备份旨在保存长期业务状态与重要恢复点，不承诺保留每次中间修改。
-- 重构从干净的代码树开始，旧实现保留于 Git 历史。历史迁移、正式修改方案和真实 GitHub 备份均已验收，陈列室转入日常使用与按需维护。具体业务模型及验证边界见 [业务设计](https://github.com/annouimo-web/gallery/blob/main/docs/design.md) 和 [正式上线交接](https://github.com/annouimo-web/gallery/blob/main/docs/agents/production-handoff.md)。工程分支用于开发审核，备份仓库按备份生命周期管理，不机械套用工程发布流程。
+- 重构从干净的代码树开始，旧实现保留于 Git 历史。历史迁移、正式修改方案和真实 GitHub 备份均已验收，陈列室转入日常使用与按需维护。具体业务模型及验证边界见 [业务设计](https://github.com/annouimo-web/gallery/blob/main/docs/design.md) 和 [正式上线交接](https://github.com/annouimo-web/gallery/blob/main/records/production-handoff.md)。工程分支用于开发审核，备份仓库按备份生命周期管理，不机械套用工程发布流程。
 - 公开展示已迁入统一网站，列表数据通过 `GalleryPublic` 按需加载，仅展示已有经历的作品摘要；私人管理使用 `GalleryAdmin`，前端 Worker 不直接绑定 D1。备份使用正式 D1 `gallery-db` 的完整业务快照，Cron 每日 UTC 04:00 触发。
 - 取消公开作品独立详情页，不为此引入 SSR 或动态页面路由；轻量详情弹窗待定。
 - 删除公开功能不等于删除底层数据。
