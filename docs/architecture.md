@@ -32,9 +32,9 @@
 
 - [annouimo-web/reader](https://github.com/annouimo-web/reader) 维护通用 Core（仓库数据获取、浏览器缓存、版本与内容处理、静态快照相关逻辑）；website 维护全部 Reader 前端、共享阅读组件、公开栏目及实际部署，直接复用现有设计与组件，不另建公共 UI 仓库或维护平行前端。
 - 通用 Reader 采用静态托管 Web 应用，运行时通过 GitHub API 获取数据，以浏览器持久化缓存改善阅读体验；仅支持公开仓库，优先匿名访问，不建设私有仓库、凭证管理、服务端代理、专用 Git 服务或桌面应用。按所有者导入公开仓库、完整目录树与按需正文、基于 SHA 缓存和固定提交阅读；PAT 仅在实际匿名限额不足时重新评估为优化选项。具体设计见 [Reader 当前设计](https://github.com/annouimo-web/reader/blob/dev/core/docs/design.md)。不能将共享凭证编入静态资源。
-- 软件与研究栏目提供精选项目列表，具体名单及呈现方式按需建设。项目可直接链接成品、下载或通用 Reader 中的公开仓库；不要求所有内容经 Reader 展示，也不预建构建期仓库内容导入系统。
+- 软件栏目直接展示 [Annouimo Web](https://github.com/annouimo-web) 与 [Routilet](https://github.com/Routilet) 两个组织，不按组织分组罗列仓库，也不要求自动展示仓库。研究栏目目前展示电推进研究仓库。具体布局、描述及访问入口另行讨论；不预建构建期仓库内容导入系统。
 - Reader 是软件栏目中的通用软件，随公开站构建，路径为 `/software/reader/`，不设独立 Worker、域名或构建目标。Website 以固定 Git 提交引用 Core，两个仓库版本可追溯；设计模拟由 preview 加载，复用实际界面。
-- Reader 已在开发分支接入真实 Core、Git 历史和比较、注释阅读及通用仓库入口。无链接时恢复上次阅读，无记录则为空工作区；分享固定提交，关注不是阅读前提。阶段集成与正式发布仍需验证及批准。研究过程见 [Reader 阶段总结](https://github.com/annouimo-web/website/blob/8156866ec78f3ccc545c83b394b9c77411f88f21/docs/agents/2026-12-10-reader-stage-summary.md)。
+- Reader 已在开发分支接入真实 Core、Git 历史和比较、注释阅读及通用仓库入口。无链接时恢复上次阅读，无记录则为空工作区；分享固定提交，关注不是阅读前提。本阶段先集成至 website/dev，不正式发布；后续开发另开功能分支。正式发布仍需验证及人工批准。研究过程见 [Reader 阶段总结](https://github.com/annouimo-web/website/blob/8156866ec78f3ccc545c83b394b9c77411f88f21/docs/agents/2026-12-10-reader-stage-summary.md)。
 
 ## 陈列室
 
@@ -57,8 +57,8 @@
 ## 待定
 
 - 写作自动发布的具体机制，按实际需求建设。
-- 陈列室定时备份实际运行及公开 API 正式响应的独立核验；旧 D1 最终清理另经人工确认。
-- 软件与研究精选项目的内容选择、展示和入口。
+- 陈列室定时备份实际运行及公开 API 正式响应的独立核验；旧 D1 暂保留，由管理员确认稳定后手动删除。
+- 软件与研究栏目的具体样式、描述和访问入口。
 - 未来搜索的具体范围；Reader 体验迭代及旧讲义迁移方式。
 - 名称及品牌标识的具体应用、陈列室轻量详情弹窗及非核心功能取舍。
 
