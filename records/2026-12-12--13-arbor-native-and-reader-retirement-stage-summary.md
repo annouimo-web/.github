@@ -71,7 +71,7 @@ Reader 的早期历史从 Claristruct 的强约束知识组织，经过本地工
 | Website | main = dev / 9d9443c | 旧 Web Reader 退役，研究者确认部署完成 |
 | Web 组织 | f0db39b（本文入库前） | 网站不再维护 Reader 前端或 Core |
 
-Arbor 原 dev 的 b4e0bf8 是发布提交的祖先，发布时 dev-native 与 main 相同；收尾将 dev 与 main 无强制推送地更新到同一维护提交，没有独立成果需要保留在旧分支上。当前连接器不能删除分支，dev-native 暂仍指向 752c57f，可由研究者删除。维护提交只改 AGENTS.md、发布工作流的触发分支及阶段语义，不改变应用或已发布安装包；对应 [候选构建](https://github.com/Annouimo/Arbor/actions/runs/49041922945) 已触发，整理时尚未完成，不把它写成已通过。今后日常维护进入 dev，重要成果经人工确认后合入 main，发布基于已验证候选与明确授权，不自动公开 Release。
+Arbor 原 dev 的 b4e0bf8 是发布提交的祖先，发布时 dev-native 与 main 相同；收尾将 dev 与 main 无强制推送地更新到同一维护提交，没有独立成果需要保留在旧分支上。当前连接器不能删除分支，dev-native 暂仍指向 752c57f，可由研究者删除。维护提交只改 AGENTS.md、发布工作流的触发分支及阶段语义，不改变应用或已发布安装包；对应 [候选构建](https://github.com/Annouimo/Arbor/actions/runs/49041922945) 随后核实已成功完成，构建提交为 da26d7b；没有重新发布正式版本。今后日常维护进入 dev，重要成果经人工确认后合入 main，发布基于已验证候选与明确授权，不自动公开 Release。
 
 本阶段以真实产品发布及旧系统退役为停止点。Arbor、Website 均转入正常使用和按需维护，不预设 v0.3.0，也不以进一步减少代码、统一所有历史目录或完善方法论为单独建设目标。阶段总结作为历史认识的记录留在 Web 组织 records，因为这段研究起源于该组织并改变其工程边界；Arbor 的当前规范仍独立维护于自身仓库。
 
