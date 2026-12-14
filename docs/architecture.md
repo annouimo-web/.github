@@ -30,9 +30,9 @@
 
 ## 软件与研究栏目
 
-- 工程阅读器已演进为独立原生应用 [Arbor](https://github.com/Annouimo/Arbor)，v0.2.0 已正式发布。其工程、发布与维护均独立于 Web 组织。Website 不再承担仓库阅读器前端或依赖旧 Reader Core。
-- 软件栏目展示具体软件，复用既有首页列表设计，不预建产品介绍页、自动仓库目录或内容导入系统。Arbor 与 Routilet 的名称及下载图标指向各自的 GitHub Releases，GitHub 图标指向各自仓库；研究栏目现有电推进研究条目直接链接研究仓库。
-- 旧 Web Reader 完整退役，移除其公开路由、设计预览、专用实现、Core 依赖及不再使用的设施，不保留兼容页面、跳转或桌面联动。历史源码与研究记录保留。此项为已确定的架构方向；具体删除由 Website 在 dev 完成，验证及人工批准后才进入生产。
+- 独立桌面应用自行开发和发布。网站只提供下载与源码入口，沿用首页列表布局，不自动扫描仓库或托管安装包。
+- 软件和研究项目的名称、简介、顺序、仓库及发布入口统一维护在 Website 的 [catalog.json](https://github.com/annouimo-web/website/blob/main/src/public/sections/catalog.json)。软件名称与下载图标指向 GitHub Releases，源码图标指向仓库。研究项目直接链接仓库。
+- 旧 Web Reader 已退役。网站不再依赖 Reader Core，不保留兼容路由或桌面联动。历史源码与研究记录保留。
 
 ## 陈列室
 
